@@ -3,13 +3,5 @@
   // Dependency hygiene only: packages declared but never used, packages used
   // but not declared, undeclared binaries in scripts, and unresolved imports.
   // Run with `yarn deps:check`.
-  "include": ["dependencies", "unlisted", "binaries", "unresolved"],
-  "ignoreDependencies": [
-    // semantic-release ships these four itself, so knip always calls them
-    // redundant. Kept until semantic-release is either wired into CI or removed.
-    "@semantic-release/commit-analyzer",
-    "@semantic-release/github",
-    "@semantic-release/npm",
-    "@semantic-release/release-notes-generator"
-  ]
+  "include": ["dependencies", "unlisted", "binaries", "unresolved"]
 }
