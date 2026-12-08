@@ -1,5 +1,4 @@
 import withBundleAnalyzer from "@next/bundle-analyzer"
-import withPlugins from "next-compose-plugins"
 import createNextIntlPlugin from "next-intl/plugin"
 import { env } from "./env.mjs"
 
@@ -28,8 +27,7 @@ const baseConfig = {
   },
 }
 
-// withNextIntl must wrap the plain config object before withPlugins does —
-// next-compose-plugins returns a config-as-function, and next-intl's plugin
-// merges via Object.assign(nextConfig), which silently drops everything when
-// nextConfig is a function (functions have no enumerable own properties).
-export default withPlugins([[withBundleAnalyzer({ enabled: env.ANALYZE })]], withNextIntl(baseConfig))
+// Plain function composition: each plugin takes and returns a config object.
+// (next-compose-plugins was dropped: it fed Next's default config back in as
+// user config, which made Next warn about options this project never set.)
+export default withBundleAnalyzer({ enabled: env.ANALYZE })(withNextIntl(baseConfig))
