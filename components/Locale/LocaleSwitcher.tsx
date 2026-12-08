@@ -9,7 +9,8 @@ export default function LocaleSwitcher() {
   return (
     <LocaleSwitcherSelect defaultValue={locale} label={t("label")}>
       {routing.locales.map((cur) => (
-        <option key={cur} value={cur}>
+        // lang: a screen reader reads "Deutsch" with a German voice, not an English one.
+        <option key={cur} value={cur} lang={cur}>
           {t("locale", { locale: cur })}
         </option>
       ))}

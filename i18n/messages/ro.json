@@ -101,5 +101,23 @@
         "date": "2018"
       }
     ]
+  },
+  "A11y": {
+    "skipToContent": "Salt la conținut",
+    "opensInNewTab": "(se deschide într-o filă nouă)"
+  },
+  "Header": {
+    "logo": "InDat",
+    "contact": "Contact",
+    "themeToDark": "Comută la tema întunecată",
+    "themeToLight": "Comută la tema luminoasă",
+    "themeLoading": "Temă"
+  },
+  "FooterLinks": {
+    "calendar": "Programează o discuție",
+    "linkedin": "LinkedIn",
+    "xing": "XING",
+    "email": "E-mail",
+    "instagram": "Instagram"
   }
 }

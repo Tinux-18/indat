@@ -101,5 +101,23 @@
         "date": "2018"
       }
     ]
+  },
+  "A11y": {
+    "skipToContent": "Zum Inhalt springen",
+    "opensInNewTab": "(öffnet in neuem Tab)"
+  },
+  "Header": {
+    "logo": "InDat",
+    "contact": "Kontakt",
+    "themeToDark": "Zum dunklen Design wechseln",
+    "themeToLight": "Zum hellen Design wechseln",
+    "themeLoading": "Design"
+  },
+  "FooterLinks": {
+    "calendar": "Termin buchen",
+    "linkedin": "LinkedIn",
+    "xing": "XING",
+    "email": "E-Mail",
+    "instagram": "Instagram"
   }
 }

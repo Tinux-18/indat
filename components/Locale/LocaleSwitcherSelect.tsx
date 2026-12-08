@@ -30,8 +30,9 @@ export default function LocaleSwitcherSelect({ children, defaultValue, label }: 
   }
 
   return (
-    <label className={clsx("relative text-gray-400", isPending && "transition-opacity disabled:opacity-30")}>
-      <p className="sr-only">{label}</p>
+    <label className={clsx("relative text-gray-400", isPending && "opacity-30 transition-opacity")}>
+      {/* A <label> may only contain inline content: a <span>, not a <p>. */}
+      <span className="sr-only">{label}</span>
       <select
         id="locale-switcher"
         className="inline-flex appearance-none rounded-md border-none bg-transparent py-3 pr-6 pl-2 text-lg dark:bg-gray-900 dark:text-gray-300"
