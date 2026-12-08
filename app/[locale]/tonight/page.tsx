@@ -9,7 +9,9 @@ export const dynamic = "force-dynamic"
 function isToday(isoDate: string) {
   const date = new Date(isoDate)
   const now = new Date()
-  return date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate()
+  return (
+    date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate()
+  )
 }
 
 export default async function TonightPage() {

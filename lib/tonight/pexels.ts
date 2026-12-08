@@ -12,7 +12,10 @@ interface PexelsSearchResponse {
   photos: PexelsPhoto[]
 }
 
-export async function fetchStockPhoto(query: string, options?: { excludeUrl?: string | null }): Promise<StockPhoto | null> {
+export async function fetchStockPhoto(
+  query: string,
+  options?: { excludeUrl?: string | null }
+): Promise<StockPhoto | null> {
   if (!env.PEXELS_API_KEY) return null
 
   const url = new URL("https://api.pexels.com/v1/search")
