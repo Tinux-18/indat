@@ -1,0 +1,30 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // Dependency hygiene only: packages declared but never used, packages used
+  // but not declared, undeclared binaries in scripts, and unresolved imports.
+  // Run with `yarn deps:check`.
+  "include": ["dependencies", "unlisted", "binaries", "unresolved"],
+  "ignoreDependencies": [
+    // semantic-release ships these four itself, so knip always calls them
+    // redundant. Kept until semantic-release is either wired into CI or removed.
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/github",
+    "@semantic-release/npm",
+    "@semantic-release/release-notes-generator",
+
+    // knip can't read the legacy .eslintrc.js under ESLint 9 with
+    // eslint-config-next (rushstack#4965), and `yarn lint` itself needs an
+    // eslint.config.js (flat config). After that migration, delete this block
+    // and knip checks the ESLint packages too.
+    "@eslint/eslintrc",
+    "@typescript-eslint/eslint-plugin",
+    "@typescript-eslint/parser",
+    "eslint-config-next",
+    "eslint-config-prettier",
+    "eslint-import-resolver-typescript",
+    "eslint-plugin-import",
+    "eslint-plugin-react",
+    "eslint-plugin-tailwindcss",
+    "typescript-eslint"
+  ]
+}

@@ -1,0 +1,42 @@
+name: CI
+
+# Runs on every pull request and push to main:
+# - deps:check  unused or undeclared dependencies (knip, config: knip.jsonc)
+# - typecheck   TypeScript (tsc --noEmit)
+# - test        Jest
+# The production build itself is checked by Vercel's preview deployment.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to full commit SHAs (tags can be moved).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      # Run the Yarn release committed in the repo directly; Node 26 has no corepack.
+      # --immutable fails if yarn.lock is out of date; the 7-day age gate in
+      # .yarnrc.yml applies here too.
+      - name: Install
+        run: node .yarn/releases/yarn-4.19.0.cjs install --immutable
+      - name: Dependency check
+        if: ${{ !cancelled() }}
+        run: node .yarn/releases/yarn-4.19.0.cjs deps:check
+      - name: Type check
+        if: ${{ !cancelled() }}
+        run: node .yarn/releases/yarn-4.19.0.cjs typecheck
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: node .yarn/releases/yarn-4.19.0.cjs test

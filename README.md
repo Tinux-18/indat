@@ -6,11 +6,15 @@ The app behind [indat.tech](https://www.indat.tech "website").
 
 To get started with this boilerplate, follow these steps:
 
-1. Install the dependencies:
+1. Install the dependencies (Node 26, see `.nvmrc`). The repo pins Yarn 4 in
+   `.yarn/releases`, so any global `yarn` (even Yarn 1) runs that version:
 
 ```bash
-yarn install --frozen-lockfile
+yarn install --immutable
 ```
+
+Yarn refuses package versions published less than 7 days ago
+(`npmMinimalAgeGate` in `.yarnrc.yml`), as a guard against compromised releases.
 
 2. Run the development server:
 
@@ -33,10 +37,13 @@ The following scripts are available in the `package.json`:
 - `prettier:fix`: Automatically fixes formatting issues
 - `analyze`: Analyzes the bundle sizes for Client, Server and Edge environments
 - `test`: Runs unit and integration tests
+- `typecheck`: Type-checks the project with TypeScript
+- `deps:check`: Fails on unused or undeclared dependencies ([knip](https://knip.dev), config in `knip.jsonc`)
 - `format`: Formats the code with Prettier
-- `postinstall`: Applies patches to external dependencies
-- `preinstall`: Ensures the project is installed with Yarn
+- `preinstall`: Ensures the project is installed with Yarn, not npm
 - `coupling-graph`: **Generates a coupling and cohesion graph for the components**
+
+`deps:check`, `typecheck` and `test` run in CI (`.github/workflows/ci.yml`) on every pull request and push to `main`.
 
 ## 🔗 Coupling Graph
 
