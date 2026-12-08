@@ -55,10 +55,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@anthropic-ai/sdk@npm:^0.115.0":
-  version: 0.115.0
-  resolution: "@anthropic-ai/sdk@npm:0.115.0"
+"@anthropic-ai/sdk@npm:^1.15.0":
+  version: 1.15.0
+  resolution: "@anthropic-ai/sdk@npm:1.15.0"
   dependencies:
+    "@opentelemetry/api": "npm:^1.4.1"
     json-schema-to-ts: "npm:^3.1.1"
     standardwebhooks: "npm:^1.0.0"
   peerDependencies:
@@ -68,7 +69,7 @@ __metadata:
       optional: true
   bin:
     anthropic-ai-sdk: bin/cli
-  checksum: 10c0/5e3a43257be0079975cc9a1816748e07e3b16f3e0af4c78e483978c61be47a76e24409327e0fd3c3d7d35e0505d673df51bd60b205aa0a50ae8ac8370525484c
+  checksum: 10c0/3baed232bc6930edc0c85f2fe2ab5b9f0f4461635d50602f37189cef431278990832c8685ee67598c62d9422e0c4dcd3e71430765ad2f3953f664bd4706fa6fa
   languageName: node
   linkType: hard
 
@@ -2186,6 +2187,13 @@ __metadata:
   version: 1.9.0
   resolution: "@opentelemetry/api@npm:1.9.0"
   checksum: 10c0/9aae2fe6e8a3a3eeb6c1fdef78e1939cf05a0f37f8a4fae4d6bf2e09eb1e06f966ece85805626e01ba5fab48072b94f19b835449e58b6d26720ee19a58298add
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/api@npm:^1.4.1":
+  version: 1.10.0
+  resolution: "@opentelemetry/api@npm:1.10.0"
+  checksum: 10c0/c666f89d882e2e3ea3780b4e419de3ba7e00a80bf334269c3c8507a5e2b4e453e2bc8368f6230f894d789b206c14dde313ea6f51fa7bc629f0eff8480b5d356b
   languageName: node
   linkType: hard
 
@@ -7708,7 +7716,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "indat@workspace:."
   dependencies:
-    "@anthropic-ai/sdk": "npm:^0.115.0"
+    "@anthropic-ai/sdk": "npm:^1.15.0"
     "@eslint/eslintrc": "npm:^3.3.7"
     "@neondatabase/serverless": "npm:^1.2.2"
     "@next/bundle-analyzer": "npm:^16.4.6"

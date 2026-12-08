@@ -21,7 +21,7 @@
     "coupling-graph": "npx madge@8.0.0 --extensions js,jsx,ts,tsx,css,md,mdx ./ --exclude '.next|tailwind.config.js|reset.d.ts|prettier.config.js|postcss.config.js|next.config.js|next-env.d.ts|instrumentation.ts|e2e/|README.md|.eslintrc.js' --image graph.svg"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.115.0",
+    "@anthropic-ai/sdk": "^1.15.0",
     "@neondatabase/serverless": "^1.2.2",
     "@next/bundle-analyzer": "^16.4.6",
     "@semantic-release/changelog": "^7.0.0",
