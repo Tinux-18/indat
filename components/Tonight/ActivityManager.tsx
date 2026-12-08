@@ -55,7 +55,10 @@ export function ActivityManager({ activities }: { activities: Activity[] }) {
     <div className="flex flex-col gap-3">
       <ul className="flex flex-col gap-3">
         {activities.map((activity) => (
-          <li key={activity.id} className="flex flex-col gap-1 border-b border-gray-200 pb-2 last:border-0 dark:border-gray-700">
+          <li
+            key={activity.id}
+            className="flex flex-col gap-1 border-b border-gray-200 pb-2 last:border-0 dark:border-gray-700"
+          >
             {editingId === activity.id ? (
               <div className="flex min-w-0 items-center gap-2">
                 <input

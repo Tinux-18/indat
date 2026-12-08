@@ -2,6 +2,7 @@ name: CI
 
 # Runs on every pull request and push to main:
 # - deps:check  unused or undeclared dependencies (knip, config: knip.jsonc)
+# - lint        ESLint (config: eslint.config.mjs)
 # - typecheck   TypeScript (tsc --noEmit)
 # - test        Jest
 # The production build itself is checked by Vercel's preview deployment.
@@ -34,6 +35,9 @@ jobs:
       - name: Dependency check
         if: ${{ !cancelled() }}
         run: node .yarn/releases/yarn-4.19.0.cjs deps:check
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: node .yarn/releases/yarn-4.19.0.cjs lint
       - name: Type check
         if: ${{ !cancelled() }}
         run: node .yarn/releases/yarn-4.19.0.cjs typecheck
