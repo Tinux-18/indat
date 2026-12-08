@@ -7765,7 +7765,6 @@ __metadata:
     knip: "npm:6.49.0"
     motion: "npm:^14.14.0"
     next: "npm:^16.4.6"
-    next-compose-plugins: "npm:^2.2.1"
     next-intl: "npm:^4.16.2"
     next-themes: "npm:^0.4.4"
     postcss: "npm:^8.5.34"
@@ -10121,13 +10120,6 @@ __metadata:
   version: 1.0.0
   resolution: "nerf-dart@npm:1.0.0"
   checksum: 10c0/e19e17d7bd91dfcb1acd07cbdd8df1f0613f3408227538fe91793c6dfcf58e95b5f18b88b4a13e9b31587e89a119fd76d6df4b8d8c65564dd2c409d787819583
-  languageName: node
-  linkType: hard
-
-"next-compose-plugins@npm:^2.2.1":
-  version: 2.2.1
-  resolution: "next-compose-plugins@npm:2.2.1"
-  checksum: 10c0/e3d73e8cca280bb50d85cc78b5cf2280fd475b0fd4ad875316c33bfdab8d9ac1c3e111bb06a98dcfddf3d34c893642697015456f64dfdb652e14b2fc099fadf1
   languageName: node
   linkType: hard
 
