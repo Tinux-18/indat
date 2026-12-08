@@ -108,5 +108,5 @@
   "engines": {
     "node": "26.x"
   },
-  "packageManager": "yarn@1.22.19"
+  "packageManager": "yarn@4.19.0"
 }

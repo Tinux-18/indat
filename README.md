@@ -6,11 +6,15 @@ The app behind [indat.tech](https://www.indat.tech "website").
 
 To get started with this boilerplate, follow these steps:
 
-1. Install the dependencies:
+1. Install the dependencies (Node 26, see `.nvmrc`). The repo pins Yarn 4 in
+   `.yarn/releases`, so any global `yarn` (even Yarn 1) runs that version:
 
 ```bash
-yarn install --frozen-lockfile
+yarn install --immutable
 ```
+
+Yarn refuses package versions published less than 7 days ago
+(`npmMinimalAgeGate` in `.yarnrc.yml`), as a guard against compromised releases.
 
 2. Run the development server:
 
@@ -35,7 +39,7 @@ The following scripts are available in the `package.json`:
 - `test`: Runs unit and integration tests
 - `format`: Formats the code with Prettier
 - `postinstall`: Applies patches to external dependencies
-- `preinstall`: Ensures the project is installed with Yarn
+- `preinstall`: Ensures the project is installed with Yarn, not npm
 - `coupling-graph`: **Generates a coupling and cohesion graph for the components**
 
 ## 🔗 Coupling Graph
