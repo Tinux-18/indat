@@ -3096,6 +3096,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@teispace/next-themes@npm:^3.1.1":
+  version: 3.1.1
+  resolution: "@teispace/next-themes@npm:3.1.1"
+  peerDependencies:
+    next: ">=13.0.0"
+    react: ">=18.0.0"
+    react-dom: ">=18.0.0"
+  peerDependenciesMeta:
+    next:
+      optional: true
+  checksum: 10c0/dff0939a361ac8a7d6fba879ad34034ae4aae7d4edcb3e36e39fc7f65c4f2a523be3783ee64afd107c081cd4b9f76d7335e47032c148a9e5b78a68dea85e21d8
+  languageName: node
+  linkType: hard
+
 "@testing-library/dom@npm:^10.4.2":
   version: 10.4.2
   resolution: "@testing-library/dom@npm:10.4.2"
@@ -6248,6 +6262,7 @@ __metadata:
     "@opentelemetry/sdk-trace-base": "npm:^2.12.1"
     "@t3-oss/env-nextjs": "npm:^0.13.11"
     "@tailwindcss/postcss": "npm:^4.3.5"
+    "@teispace/next-themes": "npm:^3.1.1"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@total-typescript/ts-reset": "npm:^0.6.1"
@@ -6276,7 +6291,6 @@ __metadata:
     motion: "npm:^14.14.0"
     next: "npm:^16.4.6"
     next-intl: "npm:^4.16.2"
-    next-themes: "npm:^0.4.4"
     postcss: "npm:^8.5.34"
     prettier: "npm:3.10.1"
     prettier-plugin-tailwindcss: "npm:^0.8.1"
@@ -8097,16 +8111,6 @@ __metadata:
     "@types/react":
       optional: true
   checksum: 10c0/629e4caa7d59809c09315bcab5df1ee4bd56c3d0a02d4b1842a4e14817abacfd9bb84c8dbf6887e2cf03c0b1726ec6fdfb3ce72db0949b89bf53b6a2d1e0928a
-  languageName: node
-  linkType: hard
-
-"next-themes@npm:^0.4.4":
-  version: 0.4.6
-  resolution: "next-themes@npm:0.4.6"
-  peerDependencies:
-    react: ^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc
-    react-dom: ^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc
-  checksum: 10c0/83590c11d359ce7e4ced14f6ea9dd7a691d5ce6843fe2dc520fc27e29ae1c535118478d03e7f172609c41b1ef1b8da6b8dd2d2acd6cd79cac1abbdbd5b99f2c4
   languageName: node
   linkType: hard
 
