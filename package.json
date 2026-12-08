@@ -12,6 +12,9 @@
     "prettier:fix": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
     "analyze": "cross-env ANALYZE=true yarn build",
     "test": "cross-env FORCE_COLOR=1 jest --passWithNoTests",
+    "test:e2e": "playwright test",
+    "test:visual": "playwright test --grep @visual",
+    "test:visual:update": "playwright test --grep @visual --update-snapshots",
     "typecheck": "tsc --noEmit",
     "deps:check": "knip",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
@@ -43,6 +46,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@opentelemetry/api": "1.9.1",
     "@opentelemetry/api-logs": "^0.223.2",
     "@opentelemetry/instrumentation": "^0.223.2",
@@ -50,6 +54,7 @@
     "@opentelemetry/sdk-logs": "^0.223.2",
     "@opentelemetry/sdk-metrics": "^2.12.1",
     "@opentelemetry/sdk-trace-base": "^2.12.1",
+    "@playwright/test": "1.65.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@total-typescript/ts-reset": "^0.6.1",
@@ -64,6 +69,7 @@
     "eslint-config-prettier": "^10.1.9",
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-tailwindcss": "^4.4.0",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
