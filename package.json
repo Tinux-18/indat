@@ -12,6 +12,7 @@
     "prettier:fix": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
     "analyze": "cross-env ANALYZE=true yarn build",
     "test": "cross-env FORCE_COLOR=1 jest --passWithNoTests",
+    "typecheck": "tsc --noEmit",
     "deps:check": "knip",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "tonight:migrate": "node --env-file=.env.local db/tonight/migrate.mjs",

@@ -37,10 +37,13 @@ The following scripts are available in the `package.json`:
 - `prettier:fix`: Automatically fixes formatting issues
 - `analyze`: Analyzes the bundle sizes for Client, Server and Edge environments
 - `test`: Runs unit and integration tests
-- `deps:check`: Fails on unused or undeclared dependencies ([knip](https://knip.dev), config in `knip.jsonc`); runs on every pull request
+- `typecheck`: Type-checks the project with TypeScript
+- `deps:check`: Fails on unused or undeclared dependencies ([knip](https://knip.dev), config in `knip.jsonc`)
 - `format`: Formats the code with Prettier
 - `preinstall`: Ensures the project is installed with Yarn, not npm
 - `coupling-graph`: **Generates a coupling and cohesion graph for the components**
+
+`deps:check`, `typecheck` and `test` run in CI (`.github/workflows/ci.yml`) on every pull request and push to `main`.
 
 ## 🔗 Coupling Graph
 

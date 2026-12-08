@@ -36,3 +36,6 @@ yarn-error.log*
 /test-results/
 .vercel
 .env*
+
+# typescript incremental build info
+tsconfig.tsbuildinfo
