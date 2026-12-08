@@ -38,7 +38,6 @@ The following scripts are available in the `package.json`:
 - `analyze`: Analyzes the bundle sizes for Client, Server and Edge environments
 - `test`: Runs unit and integration tests
 - `format`: Formats the code with Prettier
-- `postinstall`: Applies patches to external dependencies
 - `preinstall`: Ensures the project is installed with Yarn, not npm
 - `coupling-graph`: **Generates a coupling and cohesion graph for the components**
 
