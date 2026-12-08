@@ -1,68 +1,32 @@
-# InDat
+# indat
 
-The app behind [indat.tech](https://www.indat.tech "website").
+Personal site and portfolio of Constantin Rigu: **[indat.tech](https://www.indat.tech)**.
 
-## 🎯 Getting Started
+A Next.js App Router site (work experience, studies, projects, in three languages) plus **Tonight**, a small full-stack side feature for picking an evening activity, with its own Postgres database and AI suggestions.
 
-To get started with this boilerplate, follow these steps:
+## Stack
 
-1. Install the dependencies (Node 26, see `.nvmrc`). The repo pins Yarn 4 in
-   `.yarn/releases`, so any global `yarn` (even Yarn 1) runs that version:
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router, Turbopack) on [React 19](https://react.dev/) and TypeScript 6, running on Node 26
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) and [flowbite-react](https://flowbite-react.com/)
+- **i18n**: [next-intl](https://next-intl.dev/): English, German, Romanian
+- **Animation**: [Motion](https://motion.dev/)
+- **Database**: [Neon](https://neon.tech/) (serverless Postgres) for Tonight
+- **AI**: the [Claude API](https://platform.claude.com/) for Tonight's suggestions
+- **Observability**: OpenTelemetry via [@vercel/otel](https://vercel.com/docs/observability/otel-overview), Vercel Analytics and Speed Insights
+- **Deployment**: [Vercel](https://vercel.com/)
+- **Package manager**: Yarn 4, with a 7-day minimum package age
+
+## Tonight
+
+Open `/tonight` on your phone: swipe through an editable, photo-backed list of evening activities, pick one (one per day; picking again replaces that day's pick), and browse history and stats by week, month or year. Out of ideas? A ✨ card asks Claude for a suggestion that fits the time and place, illustrated with a matching Pexels photo.
+
+It's behind a shared passcode (a private tool for two people, not a public feature) and lives in the same codebase and deployment. See [`DEVELOPMENT.md`](./DEVELOPMENT.md#tonight-architecture) for how it's built.
+
+## Getting started
 
 ```bash
 yarn install --immutable
-```
-
-Yarn refuses package versions published less than 7 days ago
-(`npmMinimalAgeGate` in `.yarnrc.yml`), as a guard against compromised releases.
-
-2. Run the development server:
-
-```bash
 yarn dev
 ```
 
-3. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## 📃 Scripts Overview
-
-The following scripts are available in the `package.json`:
-
-- `dev`: Starts the development server with colorized output
-- `build`: Builds the app for production
-- `start`: Starts the production server
-- `lint`: Lints the code using ESLint
-- `lint:fix`: Automatically fixes linting errors
-- `prettier`: Checks the code for proper formatting
-- `prettier:fix`: Automatically fixes formatting issues
-- `analyze`: Analyzes the bundle sizes for Client, Server and Edge environments
-- `test`: Runs unit and integration tests
-- `typecheck`: Type-checks the project with TypeScript
-- `deps:check`: Fails on unused or undeclared dependencies ([knip](https://knip.dev), config in `knip.jsonc`)
-- `format`: Formats the code with Prettier
-- `preinstall`: Ensures the project is installed with Yarn, not npm
-- `coupling-graph`: **Generates a coupling and cohesion graph for the components**
-
-`deps:check`, `typecheck` and `test` run in CI (`.github/workflows/ci.yml`) on every pull request and push to `main`.
-
-## 🔗 Coupling Graph
-
-The `coupling-graph` script is a useful tool that helps visualize the coupling and connections between your project's internal modules. It's built using the [Madge](https://github.com/pahen/madge) library. To generate the graph, simply run the following command:
-
-```bash
-yarn coupling-graph
-```
-
-This will create a `graph.svg` file, which contains a graphical representation of the connections between your components. You can open the file with any SVG-compatible viewer.
-
-![graph](https://user-images.githubusercontent.com/28964599/233662744-3ba89713-8466-49cd-9be7-e6fb38191f58.png)
-
-## 🧪 Testing
-
-Run Jest tests using `yarn test`
-
-### 💻 Environment Variables handling
-
-[T3 Env](https://env.t3.gg/) is a library that provides environmental variables checking at build time, type validation and transforming.
-
-Config file is located at `env.mjs`.
+Open [http://localhost:3000](http://localhost:3000). For environment variables, the database, scripts and everything else needed to run Tonight locally, see **[DEVELOPMENT.md](./DEVELOPMENT.md)**.
