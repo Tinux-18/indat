@@ -14,10 +14,17 @@
     background-color: white;
   }
 
+  /* Once a theme class is set, it wins over the system setting: with the system dark and the
+     site switched to light, the canvas must turn white too, or light-theme text ends up on a
+     dark background. */
   @media (prefers-color-scheme: dark) {
-    html {
+    html:not(.light) {
       background-color: var(--color-gray-900);
     }
+  }
+
+  html.dark {
+    background-color: var(--color-gray-900);
   }
 
   /* In-page links (skip link, contact) glide, unless the visitor asked their OS for less

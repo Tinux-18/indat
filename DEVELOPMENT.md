@@ -41,21 +41,21 @@ yarn tonight:backfill-images    # one-off: fetches Pexels photos for activities 
 
 ## Scripts
 
-| Script                                       | What it does                                                                                                       |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `dev`                                        | Dev server (Turbopack)                                                                                             |
-| `build` / `start`                            | Production build / serve it                                                                                        |
-| `lint` / `fix`                               | ESLint (`eslint.config.mjs`); `fix` applies auto-fixes                                                             |
-| `prettier` / `prettier:fix`                  | Prettier check / write for JS and TS files                                                                         |
-| `format`                                     | Prettier write for TS and Markdown files                                                                           |
-| `typecheck`                                  | `tsc --noEmit`                                                                                                     |
-| `test`                                       | Jest (jsdom)                                                                                                       |
-| `test:e2e`                                   | Playwright on a production build: axe, keyboard and accessibility-tree checks, plus screenshots (see below)        |
-| `test:visual` / `test:visual:update`         | Only the screenshot comparisons / accept new screenshots after reviewing them                                      |
-| `deps:check`                                 | [knip](https://knip.dev): unused or undeclared dependencies (`knip.jsonc`)                                         |
-| `analyze`                                    | Production build with the bundle analyzer                                                                          |
-| `tonight:migrate`, `tonight:backfill-images` | See above                                                                                                          |
-| `coupling-graph`                             | Writes `graph.svg`, a [Madge](https://github.com/pahen/madge) diagram of how internal modules depend on each other |
+| Script                                       | What it does                                                                                                              |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `dev`                                        | Dev server (Turbopack)                                                                                                    |
+| `build` / `start`                            | Production build / serve it                                                                                               |
+| `lint` / `fix`                               | ESLint (`eslint.config.mjs`); `fix` applies auto-fixes                                                                    |
+| `prettier` / `prettier:fix`                  | Prettier check / write for JS and TS files                                                                                |
+| `format`                                     | Prettier write for TS and Markdown files                                                                                  |
+| `typecheck`                                  | `tsc --noEmit`                                                                                                            |
+| `test`                                       | Jest (jsdom)                                                                                                              |
+| `test:e2e`                                   | Playwright on a production build: axe, keyboard, theme-toggle and accessibility-tree checks, plus screenshots (see below) |
+| `test:visual` / `test:visual:update`         | Only the screenshot comparisons / accept new screenshots after reviewing them                                             |
+| `deps:check`                                 | [knip](https://knip.dev): unused or undeclared dependencies (`knip.jsonc`)                                                |
+| `analyze`                                    | Production build with the bundle analyzer                                                                                 |
+| `tonight:migrate`, `tonight:backfill-images` | See above                                                                                                                 |
+| `coupling-graph`                             | Writes `graph.svg`, a [Madge](https://github.com/pahen/madge) diagram of how internal modules depend on each other        |
 
 ## Project structure
 
@@ -98,6 +98,7 @@ The home page aims at WCAG 2.2 AA. Tonight is a private tool and is not covered 
 | axe                | `e2e/a11y.spec.ts`, every locale × desktop/mobile × light/dark    | Rendered-page issues: contrast, missing accessible names, landmarks, duplicate IDs                               |
 | Accessibility tree | `e2e/__snapshots__/a11y.spec.ts/*.aria.yml`                       | What a screen reader announces: roles, names, headings. Review its diff like code                                |
 | Keyboard           | `e2e/keyboard.spec.ts`                                            | Skip link, focus moving to in-page targets, a visible focus indicator on every Tab stop                          |
+| Theme toggle       | `e2e/theme.spec.ts`                                               | Toggling to the theme opposite the system one: the page background follows, and axe passes in the toggled theme  |
 | Screenshots        | `e2e/visual.spec.ts` (`@visual`)                                  | Unintended visual changes; reflow at 320px without horizontal scrolling; forced-colors (high-contrast) rendering |
 | By hand            | You                                                               | Everything else: a screen reader pass (Orca on Linux, VoiceOver on macOS), 200% zoom                             |
 
