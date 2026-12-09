@@ -5,8 +5,9 @@ name: CI
 # - lint        ESLint (config: eslint.config.mjs)
 # - typecheck   TypeScript (tsc --noEmit)
 # - test        Jest
-# - e2e         Playwright on a production build: axe, keyboard and accessibility-tree checks
-#               (screenshot comparisons are local-only, see playwright.config.ts)
+# - e2e         Playwright on a production build: axe, keyboard, theme, link and accessibility-tree checks
+#               (screenshot comparisons are local-only, see playwright.config.ts;
+#               external links are checked by links.yml)
 # The production build itself is also checked by Vercel's preview deployment.
 
 on:

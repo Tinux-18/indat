@@ -15,6 +15,7 @@
     "test:e2e": "playwright test",
     "test:visual": "playwright test --grep @visual",
     "test:visual:update": "playwright test --grep @visual --update-snapshots",
+    "test:links": "CHECK_LINKS=1 playwright test e2e/links.spec.ts --project desktop-light",
     "typecheck": "tsc --noEmit",
     "deps:check": "knip",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",

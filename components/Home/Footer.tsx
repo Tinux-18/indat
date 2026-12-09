@@ -69,7 +69,7 @@ export function Footer() {
             <span className="font-bold">{translate("acknowledgements.title")}</span>
             <br />
             {translate("acknowledgements.photography")}{" "}
-            <ExternalLink href="https://www.oanapopa.de" className={textLink}>
+            <ExternalLink href="https://oanacostea.de/" className={textLink}>
               Oana Popa-Costea
             </ExternalLink>
             ,

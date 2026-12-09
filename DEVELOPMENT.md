@@ -52,6 +52,7 @@ yarn tonight:backfill-images    # one-off: fetches Pexels photos for activities 
 | `test`                                       | Jest (jsdom)                                                                                                              |
 | `test:e2e`                                   | Playwright on a production build: axe, keyboard, theme-toggle and accessibility-tree checks, plus screenshots (see below) |
 | `test:visual` / `test:visual:update`         | Only the screenshot comparisons / accept new screenshots after reviewing them                                             |
+| `test:links`                                 | Fetches every external link on the home page (all locales) and fails on dead ones (see below)                             |
 | `deps:check`                                 | [knip](https://knip.dev): unused or undeclared dependencies (`knip.jsonc`)                                                |
 | `analyze`                                    | Production build with the bundle analyzer                                                                                 |
 | `tonight:migrate`, `tonight:backfill-images` | See above                                                                                                                 |
@@ -88,23 +89,26 @@ yarn deps:check && yarn lint && yarn typecheck && yarn test && yarn test:e2e
 
 CI (`.github/workflows/ci.yml`) runs all of them on every pull request and push to `main`, except the screenshot comparisons (see below). `test:e2e` builds the app itself; the build is also checked by Vercel's preview deployment. Prettier is not in CI; the repo is Prettier-clean, and `yarn prettier` checks it.
 
+**External links** are checked by `yarn test:links`, not by `test:e2e`: the result depends on other people's servers. `.github/workflows/links.yml` runs it every Monday, on pull requests that change `i18n/messages/` or `components/`, and on demand from the Actions tab. A link fails only when it's gone (404 or 410, DNS or connection errors, or a server error twice in a row). Sites that refuse automated requests (LinkedIn answers 999, others 403 or 429) are listed as unverified in the log, not failed. A page that's gone but still answers 200 (a "soft 404") can't be detected this way.
+
 ## Testing accessibility and visuals
 
 The home page aims at WCAG 2.2 AA. Tonight is a private tool and is not covered yet. Checks come in layers, because each one catches what the others can't:
 
-| Layer              | Where                                                             | Catches                                                                                                          |
-| ------------------ | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Lint               | `eslint-plugin-jsx-a11y` recommended rules in `eslint.config.mjs` | Mistakes visible in JSX: missing `alt`, invalid ARIA, click handlers on non-interactive elements                 |
-| axe                | `e2e/a11y.spec.ts`, every locale × desktop/mobile × light/dark    | Rendered-page issues: contrast, missing accessible names, landmarks, duplicate IDs                               |
-| Accessibility tree | `e2e/__snapshots__/a11y.spec.ts/*.aria.yml`                       | What a screen reader announces: roles, names, headings. Review its diff like code                                |
-| Keyboard           | `e2e/keyboard.spec.ts`                                            | Skip link, focus moving to in-page targets, a visible focus indicator on every Tab stop                          |
-| Theme toggle       | `e2e/theme.spec.ts`                                               | Toggling to the theme opposite the system one: the page background follows, and axe passes in the toggled theme  |
-| Screenshots        | `e2e/visual.spec.ts` (`@visual`)                                  | Unintended visual changes; reflow at 320px without horizontal scrolling; forced-colors (high-contrast) rendering |
-| By hand            | You                                                               | Everything else: a screen reader pass (Orca on Linux, VoiceOver on macOS), 200% zoom                             |
+| Layer              | Where                                                             | Catches                                                                                                                             |
+| ------------------ | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Lint               | `eslint-plugin-jsx-a11y` recommended rules in `eslint.config.mjs` | Mistakes visible in JSX: missing `alt`, invalid ARIA, click handlers on non-interactive elements                                    |
+| axe                | `e2e/a11y.spec.ts`, every locale × desktop/mobile × light/dark    | Rendered-page issues: contrast, missing accessible names, landmarks, duplicate IDs                                                  |
+| Accessibility tree | `e2e/__snapshots__/a11y.spec.ts/*.aria.yml`                       | What a screen reader announces: roles, names, headings. Review its diff like code                                                   |
+| Keyboard           | `e2e/keyboard.spec.ts`                                            | Skip link, focus moving to in-page targets, a visible focus indicator on every Tab stop                                             |
+| Theme toggle       | `e2e/theme.spec.ts`                                               | Toggling to the theme opposite the system one: the page background follows, and axe passes in the toggled theme                     |
+| Links              | `e2e/links.spec.ts`                                               | In-page links (`#main`, `#contact`) point at an element that exists; email links are well formed. External links: `yarn test:links` |
+| Screenshots        | `e2e/visual.spec.ts` (`@visual`)                                  | Unintended visual changes; reflow at 320px without horizontal scrolling; forced-colors (high-contrast) rendering                    |
+| By hand            | You                                                               | Everything else: a screen reader pass (Orca on Linux, VoiceOver on macOS), 200% zoom                                                |
 
 First time: `yarn playwright install chromium` downloads the Chromium build pinned by `@playwright/test`. `yarn test:e2e` builds and starts the app on port 3100; with `yarn build && yarn start --port 3100` already running, it reuses that server. `yarn playwright show-report` opens the last run's HTML report, which shows screenshot diffs side by side.
 
-**Screenshots are compared locally only.** Font rendering differs between machines, so baselines made here don't pixel-match CI's runner; CI skips tests tagged `@visual`. After an intended visual change: run `yarn test:visual`, look at the diffs in the report, then `yarn test:visual:update` and commit the new PNGs. For the accessibility tree, the same with `yarn test:e2e --update-snapshots`.
+**Screenshots are compared locally only.** Font rendering differs between machines, so baselines made here don't pixel-match CI's runner; CI skips tests tagged `@visual`. After an intended visual change: run `yarn test:visual`, look at the diffs in the report, then `yarn test:visual:update` and commit the new PNGs. For the accessibility tree, the same with `yarn test:e2e --update-snapshots`, then `yarn prettier --write e2e/__snapshots__`: Playwright writes the file with different indentation, and formatting it keeps the diff to the real changes.
 
 Conventions in the code:
 

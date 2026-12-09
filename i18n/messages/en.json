@@ -40,12 +40,20 @@
     "header": "Work Experience",
     "items": [
       {
+        "icon": "process",
+        "title": "Senior Software Engineer",
+        "subtitle": "GEMA",
+        "subtitleLink": "https://www.gema.de/",
+        "description": "• Solution engineer in the Central Process Control team\n• Automating 580+ cross-system processes that handle millions of music usage records",
+        "date": "2027 - present"
+      },
+      {
         "icon": "angular",
         "title": "Full-Stack Software Developer",
         "subtitle": "GOING PUBLIC! Akademie für Finanzberatung AG & Co. KG",
         "subtitleLink": "https://akademie-fuer-finanzberatung.de/",
         "description": "• Designed and implemented full-stack solutions for internal users\n• Increased developer happiness through process improvements",
-        "date": "2022 - present"
+        "date": "2022 - 2026"
       },
       {
         "icon": "python",

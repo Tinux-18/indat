@@ -40,12 +40,20 @@
     "header": "Experiență Profesională",
     "items": [
       {
+        "icon": "process",
+        "title": "Senior Software Engineer",
+        "subtitle": "GEMA",
+        "subtitleLink": "https://www.gema.de/",
+        "description": "• Solution engineer în echipa de Orchestrare Centrală a Proceselor\n• Automatizez peste 580 de procese între sisteme, care procesează milioane de înregistrări de utilizare a muzicii",
+        "date": "2027 - present"
+      },
+      {
         "icon": "angular",
         "title": "Full-Stack Software Developer",
         "subtitle": "GOING PUBLIC! Akademie für Finanzberatung AG & Co. KG",
         "subtitleLink": "https://akademie-fuer-finanzberatung.de/",
         "description": "• Am proiectat și implementat soluții full-stack pentru utilizatorii interni\n• Am fluidizat procesul de dezvoltare",
-        "date": "2022 - present"
+        "date": "2022 - 2026"
       },
       {
         "icon": "python",

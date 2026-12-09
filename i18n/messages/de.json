@@ -40,12 +40,20 @@
     "header": "Berufserfahrung",
     "items": [
       {
+        "icon": "process",
+        "title": "Senior Softwareentwickler",
+        "subtitle": "GEMA",
+        "subtitleLink": "https://www.gema.de/",
+        "description": "• Solution Engineer im Team Zentrale Prozesssteuerung\n• Automatisierung von über 580 systemübergreifenden Prozessen, die Millionen von Nutzungsdatensätzen verarbeiten",
+        "date": "2027 - jetzt"
+      },
+      {
         "icon": "angular",
         "title": "Full-Stack Softwareentwickler",
         "subtitle": "GOING PUBLIC! Akademie für Finanzberatung AG & Co. KG",
         "subtitleLink": "https://akademie-fuer-finanzberatung.de/",
         "description": "• Design und Implementierung von Full-Stack-Lösungen für unsere internen Benutzer\n• Verbesserung der Zufriedenheit der Entwickler durch neue Prozesse",
-        "date": "2022 - jetzt"
+        "date": "2022 - 2026"
       },
       {
         "icon": "python",
