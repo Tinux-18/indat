@@ -5,7 +5,9 @@ name: CI
 # - lint        ESLint (config: eslint.config.mjs)
 # - typecheck   TypeScript (tsc --noEmit)
 # - test        Jest
-# The production build itself is checked by Vercel's preview deployment.
+# - e2e         Playwright on a production build: axe, keyboard and accessibility-tree checks
+#               (screenshot comparisons are local-only, see playwright.config.ts)
+# The production build itself is also checked by Vercel's preview deployment.
 
 on:
   pull_request:
@@ -44,3 +46,28 @@ jobs:
       - name: Tests
         if: ${{ !cancelled() }}
         run: node .yarn/releases/yarn-4.19.0.cjs test
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Install
+        run: node .yarn/releases/yarn-4.19.0.cjs install --immutable
+      # The Chromium build pinned by the installed @playwright/test version, plus its OS libraries.
+      - name: Install browser
+        run: node .yarn/releases/yarn-4.19.0.cjs playwright install --with-deps chromium
+      - name: End-to-end tests
+        run: node .yarn/releases/yarn-4.19.0.cjs test:e2e
+      - name: Upload report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

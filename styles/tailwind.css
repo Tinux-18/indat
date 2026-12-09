@@ -14,15 +14,34 @@
     background-color: white;
   }
 
+  /* Once a theme class is set, it wins over the system setting: with the system dark and the
+     site switched to light, the canvas must turn white too, or light-theme text ends up on a
+     dark background. */
   @media (prefers-color-scheme: dark) {
-    html {
+    html:not(.light) {
       background-color: var(--color-gray-900);
+    }
+  }
+
+  html.dark {
+    background-color: var(--color-gray-900);
+  }
+
+  /* In-page links (skip link, contact) glide, unless the visitor asked their OS for less
+     motion: large scrolling movements can cause nausea for people with vestibular disorders. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
     }
   }
 }
 
 @layer components {
+  /* Gradient headings are large text, so every point of the gradient needs 3:1 contrast
+     with the background (WCAG 1.4.3). One gradient can't do that on both white and gray-900:
+     on white #e571fd is only 2.6:1, on gray-900 #762dca is only 2.5:1. Hence one per theme.
+     Light: #762dca 7.0:1 -> #c026d3 4.7:1. Dark: #a970ff 5.5:1 -> #e571fd 6.9:1. */
   .pink-fade {
-    @apply bg-gradient-to-r from-[#762dca] to-[#e571fd] bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-[#762dca] to-[#c026d3] bg-clip-text text-transparent dark:from-[#a970ff] dark:to-[#e571fd];
   }
 }

@@ -12,6 +12,7 @@ A Next.js App Router site (work experience, studies, projects, in three language
 - **Animation**: [Motion](https://motion.dev/)
 - **Database**: [Neon](https://neon.tech/) (serverless Postgres) for Tonight
 - **AI**: the [Claude API](https://platform.claude.com/) for Tonight's suggestions
+- **Testing**: Jest, and [Playwright](https://playwright.dev/) with [axe](https://github.com/dequelabs/axe-core) for accessibility and screenshot checks (WCAG 2.2 AA, see [DEVELOPMENT.md](./DEVELOPMENT.md#testing-accessibility-and-visuals))
 - **Observability**: OpenTelemetry via [@vercel/otel](https://vercel.com/docs/observability/otel-overview), Vercel Analytics and Speed Insights
 - **Deployment**: [Vercel](https://vercel.com/)
 - **Package manager**: Yarn 4, with a 7-day minimum package age

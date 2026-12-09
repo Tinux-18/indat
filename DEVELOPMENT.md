@@ -41,19 +41,21 @@ yarn tonight:backfill-images    # one-off: fetches Pexels photos for activities 
 
 ## Scripts
 
-| Script                                       | What it does                                                                                                       |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `dev`                                        | Dev server (Turbopack)                                                                                             |
-| `build` / `start`                            | Production build / serve it                                                                                        |
-| `lint` / `fix`                               | ESLint (`eslint.config.mjs`); `fix` applies auto-fixes                                                             |
-| `prettier` / `prettier:fix`                  | Prettier check / write for JS and TS files                                                                         |
-| `format`                                     | Prettier write for TS and Markdown files                                                                           |
-| `typecheck`                                  | `tsc --noEmit`                                                                                                     |
-| `test`                                       | Jest (jsdom)                                                                                                       |
-| `deps:check`                                 | [knip](https://knip.dev): unused or undeclared dependencies (`knip.jsonc`)                                         |
-| `analyze`                                    | Production build with the bundle analyzer                                                                          |
-| `tonight:migrate`, `tonight:backfill-images` | See above                                                                                                          |
-| `coupling-graph`                             | Writes `graph.svg`, a [Madge](https://github.com/pahen/madge) diagram of how internal modules depend on each other |
+| Script                                       | What it does                                                                                                              |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `dev`                                        | Dev server (Turbopack)                                                                                                    |
+| `build` / `start`                            | Production build / serve it                                                                                               |
+| `lint` / `fix`                               | ESLint (`eslint.config.mjs`); `fix` applies auto-fixes                                                                    |
+| `prettier` / `prettier:fix`                  | Prettier check / write for JS and TS files                                                                                |
+| `format`                                     | Prettier write for TS and Markdown files                                                                                  |
+| `typecheck`                                  | `tsc --noEmit`                                                                                                            |
+| `test`                                       | Jest (jsdom)                                                                                                              |
+| `test:e2e`                                   | Playwright on a production build: axe, keyboard, theme-toggle and accessibility-tree checks, plus screenshots (see below) |
+| `test:visual` / `test:visual:update`         | Only the screenshot comparisons / accept new screenshots after reviewing them                                             |
+| `deps:check`                                 | [knip](https://knip.dev): unused or undeclared dependencies (`knip.jsonc`)                                                |
+| `analyze`                                    | Production build with the bundle analyzer                                                                                 |
+| `tonight:migrate`, `tonight:backfill-images` | See above                                                                                                                 |
+| `coupling-graph`                             | Writes `graph.svg`, a [Madge](https://github.com/pahen/madge) diagram of how internal modules depend on each other        |
 
 ## Project structure
 
@@ -81,10 +83,37 @@ A private, self-contained feature inside the main site:
 ## Checks
 
 ```bash
-yarn deps:check && yarn lint && yarn typecheck && yarn test && yarn build
+yarn deps:check && yarn lint && yarn typecheck && yarn test && yarn test:e2e
 ```
 
-CI (`.github/workflows/ci.yml`) runs the first four on every pull request and push to `main`. The build is checked by Vercel's preview deployment. Prettier is not in CI; the repo is Prettier-clean, and `yarn prettier` checks it.
+CI (`.github/workflows/ci.yml`) runs all of them on every pull request and push to `main`, except the screenshot comparisons (see below). `test:e2e` builds the app itself; the build is also checked by Vercel's preview deployment. Prettier is not in CI; the repo is Prettier-clean, and `yarn prettier` checks it.
+
+## Testing accessibility and visuals
+
+The home page aims at WCAG 2.2 AA. Tonight is a private tool and is not covered yet. Checks come in layers, because each one catches what the others can't:
+
+| Layer              | Where                                                             | Catches                                                                                                          |
+| ------------------ | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Lint               | `eslint-plugin-jsx-a11y` recommended rules in `eslint.config.mjs` | Mistakes visible in JSX: missing `alt`, invalid ARIA, click handlers on non-interactive elements                 |
+| axe                | `e2e/a11y.spec.ts`, every locale × desktop/mobile × light/dark    | Rendered-page issues: contrast, missing accessible names, landmarks, duplicate IDs                               |
+| Accessibility tree | `e2e/__snapshots__/a11y.spec.ts/*.aria.yml`                       | What a screen reader announces: roles, names, headings. Review its diff like code                                |
+| Keyboard           | `e2e/keyboard.spec.ts`                                            | Skip link, focus moving to in-page targets, a visible focus indicator on every Tab stop                          |
+| Theme toggle       | `e2e/theme.spec.ts`                                               | Toggling to the theme opposite the system one: the page background follows, and axe passes in the toggled theme  |
+| Screenshots        | `e2e/visual.spec.ts` (`@visual`)                                  | Unintended visual changes; reflow at 320px without horizontal scrolling; forced-colors (high-contrast) rendering |
+| By hand            | You                                                               | Everything else: a screen reader pass (Orca on Linux, VoiceOver on macOS), 200% zoom                             |
+
+First time: `yarn playwright install chromium` downloads the Chromium build pinned by `@playwright/test`. `yarn test:e2e` builds and starts the app on port 3100; with `yarn build && yarn start --port 3100` already running, it reuses that server. `yarn playwright show-report` opens the last run's HTML report, which shows screenshot diffs side by side.
+
+**Screenshots are compared locally only.** Font rendering differs between machines, so baselines made here don't pixel-match CI's runner; CI skips tests tagged `@visual`. After an intended visual change: run `yarn test:visual`, look at the diffs in the report, then `yarn test:visual:update` and commit the new PNGs. For the accessibility tree, the same with `yarn test:e2e --update-snapshots`.
+
+Conventions in the code:
+
+- Prefer native elements over ARIA (`<ol>`, `<h3>`, `<a href>`, `<button>`). An `aria-label` replaces an element's content as its name, so don't put one on something that already has text.
+- Links go somewhere, buttons do something. In-page targets (`#main`, `#contact`) get `tabIndex={-1}`, so focus moves with the scroll.
+- Icon-only controls: `aria-hidden` on the icon and a translated name. Use `components/ExternalLink` for `target="_blank"` links; it adds a visually hidden "(opens in a new tab)".
+- Every visible or announced string goes in all three `i18n/messages/*.json` files. Text that stays English on other locales gets `lang="en"`.
+- Text contrast: 4.5:1 for body text, 3:1 for large text (24px, or 18.5px bold). Check both themes: a color that passes on white often fails on `gray-900`. Gradient text is invisible to axe's contrast check, so check both ends of the gradient by hand.
+- Motion respects `prefers-reduced-motion` (smooth scrolling and video autoplay).
 
 ## Deployment
 

@@ -1,5 +1,6 @@
 import nextConfig from "eslint-config-next"
 import prettierConfig from "eslint-config-prettier/flat"
+import jsxA11y from "eslint-plugin-jsx-a11y"
 import tailwindcssPlugin from "eslint-plugin-tailwindcss"
 import tseslint from "typescript-eslint"
 import fs from "fs"
@@ -30,6 +31,8 @@ function withoutTypescriptEslintPlugin(config) {
 }
 
 const config = [
+  // Playwright's output. A failing test copies the trace viewer's bundled JS into the report.
+  { ignores: ["playwright-report/**", "test-results/**", "blob-report/**"] },
   { plugins: { "@typescript-eslint": tseslint.plugin } },
   ...nextConfig.map(withoutTypescriptEslintPlugin),
   ...tseslint.configs.recommended.map(withoutTypescriptEslintPlugin),
@@ -42,6 +45,14 @@ const config = [
     },
   },
   prettierConfig,
+  {
+    // Accessibility linting: eslint-config-next registers the jsx-a11y plugin but turns on only
+    // six of its rules. This turns on its full recommended set (rules only: registering the
+    // plugin a second time is an error). Tonight is a private tool, not covered for now.
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
+    ignores: ["components/Tonight/**", "app/\\[locale\\]/tonight/**"],
+    rules: jsxA11y.flatConfigs.recommended.rules,
+  },
   {
     // Same files as eslint-config-next, whose config object registers the plugins used here.
     files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
