@@ -20,47 +20,51 @@ export function Footer() {
   // white (6.7:1) but not on the dark background (2.7:1), so dark mode keeps a lighter blue.
   const textLink =
     "text-blue-700 underline transition-colors hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300"
+  // Rounded focus ring in the brand purple, matching the round buttons.
+  const focusRing =
+    "rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#762dca] dark:focus-visible:outline-[#a970ff]"
 
   return (
     // id + tabIndex={-1}: the header's contact link moves focus here, not just the scroll position.
-    <footer id="contact" tabIndex={-1} className="mx-auto my-5 focus:outline-none">
-      <div className="flex flex-col items-center md:flex-row">
-        {/* Left Column */}
-        <div className="w-full p-4 md:w-1/3">{/* Content for left column */}</div>
-        {/* Middle Column*/}
+    <footer id="contact" tabIndex={-1} className="mt-16 mb-3 w-full focus:outline-none">
+      {/* Three columns on wider screens: an empty spacer, the call to action in the middle, and the
+          acknowledgements in the bottom-right corner. */}
+      <div className="flex flex-col items-center md:flex-row md:items-end">
+        <div className="hidden md:block md:w-1/3" />
         <div className="w-full p-4 text-center md:w-1/3">
           {/* The heading contains the link, not the other way round: a heading inside a link
               hides it from heading navigation in some screen readers. */}
-          <h2 className="text-4xl">
-            <ExternalLink href={CALENDAR_URL}>{translate("title")}</ExternalLink>
+          <h2 className="pink-fade text-4xl font-semibold md:text-5xl">
+            <ExternalLink href={CALENDAR_URL} className={focusRing}>
+              {translate("title")}
+            </ExternalLink>
           </h2>
           {/* Icon-only links: the icon is hidden from screen readers and the name is visually
               hidden text, which (unlike aria-label) still lets ExternalLink add its new-tab note. */}
-          <div className="mt-4 flex justify-center space-x-4 [&>a>svg]:size-8">
-            <ExternalLink href={CALENDAR_URL}>
+          <div className="mt-8 flex flex-wrap justify-center gap-3 [&>a]:flex [&>a]:size-12 [&>a]:items-center [&>a]:justify-center [&>a]:rounded-full [&>a]:bg-slate-100 [&>a]:text-slate-700 [&>a]:transition-colors [&>a]:hover:text-[#762dca] dark:[&>a]:bg-white/5 dark:[&>a]:text-slate-200 dark:[&>a]:hover:text-[#a970ff] [&>a>svg]:size-6">
+            <ExternalLink href={CALENDAR_URL} className={focusRing}>
               <LuCalendarPlus2 aria-hidden />
               <span className="sr-only">{linkName("calendar")}</span>
             </ExternalLink>
-            <ExternalLink href="https://www.linkedin.com/company/indat-mcv">
+            <ExternalLink href="https://www.linkedin.com/company/indat-mcv" className={focusRing}>
               <FaLinkedinIn aria-hidden />
               <span className="sr-only">{linkName("linkedin")}</span>
             </ExternalLink>
-            <ExternalLink href="https://www.xing.com/profile/Constantin_Rigu">
+            <ExternalLink href="https://www.xing.com/profile/Constantin_Rigu" className={focusRing}>
               <FaXing aria-hidden />
               <span className="sr-only">{linkName("xing")}</span>
             </ExternalLink>
-            <a href="mailto:constantin@indat.tech">
+            <a href="mailto:constantin@indat.tech" className={focusRing}>
               <MdMailOutline aria-hidden />
               <span className="sr-only">{linkName("email")}</span>
             </a>
-            <ExternalLink href="https://www.instagram.com/indat.tech/">
+            <ExternalLink href="https://www.instagram.com/indat.tech/" className={focusRing}>
               <FaInstagram aria-hidden />
               <span className="sr-only">{linkName("instagram")}</span>
             </ExternalLink>
           </div>
         </div>
-        {/* Right Column */}
-        <div className="w-full p-4 text-sm md:ml-auto md:w-1/3 md:self-end">
+        <div className="w-full p-4 text-sm text-slate-600 md:w-1/3 dark:text-slate-400">
           <p className="text-right">
             <span className="font-bold">{translate("acknowledgements.title")}</span>
             <br />

@@ -36,12 +36,22 @@
   }
 }
 
-@layer components {
-  /* Gradient headings are large text, so every point of the gradient needs 3:1 contrast
-     with the background (WCAG 1.4.3). One gradient can't do that on both white and gray-900:
-     on white #e571fd is only 2.6:1, on gray-900 #762dca is only 2.5:1. Hence one per theme.
-     Light: #762dca 7.0:1 -> #c026d3 4.7:1. Dark: #a970ff 5.5:1 -> #e571fd 6.9:1. */
-  .pink-fade {
-    @apply bg-gradient-to-r from-[#762dca] to-[#c026d3] bg-clip-text text-transparent dark:from-[#a970ff] dark:to-[#e571fd];
-  }
+/* Gradient headings are large text, so every point of the gradient needs 3:1 contrast
+   with the background (WCAG 1.4.3). One gradient can't do that on both white and gray-900:
+   on white #e571fd is only 2.6:1, on gray-900 #762dca is only 2.5:1. Hence one per theme.
+   Light: #762dca 7.0:1 -> #c026d3 4.7:1. Dark: #a970ff 5.5:1 -> #e571fd 6.9:1. */
+@utility pink-fade {
+  @apply bg-gradient-to-r from-[#762dca] to-[#c026d3] bg-clip-text text-transparent dark:from-[#a970ff] dark:to-[#e571fd];
+}
+
+/* Each timeline section: full width, with side padding so the timeline can use all of it on phones. */
+@utility page-section {
+  @apply my-12 flex w-full flex-col items-center px-4 sm:px-6;
+}
+
+/* Gradient section heading with a short brand bar underneath. The bar is a pseudo-element,
+   so it's decoration only: screen readers never see it. */
+@utility section-heading {
+  @apply pink-fade mb-8 text-center text-4xl font-semibold;
+  @apply after:mx-auto after:mt-3 after:block after:h-1 after:w-12 after:rounded-full after:bg-linear-to-r after:from-[#762dca] after:to-[#a970ff];
 }

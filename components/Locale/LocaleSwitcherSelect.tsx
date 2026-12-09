@@ -35,7 +35,7 @@ export default function LocaleSwitcherSelect({ children, defaultValue, label }: 
       <span className="sr-only">{label}</span>
       <select
         id="locale-switcher"
-        className="inline-flex appearance-none rounded-md border-none bg-transparent py-3 pr-6 pl-2 text-lg dark:bg-gray-900 dark:text-gray-300"
+        className="inline-flex appearance-none rounded-md border-none bg-transparent py-3 pr-6 pl-2 text-lg dark:text-gray-300 dark:scheme-dark"
         defaultValue={defaultValue}
         disabled={isPending}
         onChange={onSelectChange}

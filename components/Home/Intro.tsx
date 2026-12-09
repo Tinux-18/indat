@@ -33,14 +33,14 @@ export function Intro() {
     <section className="mx-4 w-full max-w-4xl sm:mx-8 md:mx-12 md:max-w-5xl lg:mx-16 lg:max-w-6xl">
       {/* One heading; the tagline is a paragraph, so it doesn't pose as a section heading. */}
       <hgroup className="mb-8 text-center">
-        <h1 className="text-5xl font-bold tracking-widest">InDat</h1>
+        <h1 className="text-5xl font-bold tracking-widest md:text-6xl">InDat</h1>
         {/* lang="en": English on every locale, so screen readers pronounce it as English. */}
         <p lang="en" className="pink-fade text-2xl">
           Innovation through Data
         </p>
       </hgroup>
       <div className="relative w-full pb-[56.25%]">
-        <div className="absolute inset-0 overflow-hidden rounded-xl">
+        <div className="absolute inset-0 overflow-hidden rounded-2xl shadow-2xl ring-1 shadow-purple-900/25 ring-black/5 dark:shadow-black/50 dark:ring-white/10">
           {prefersReducedMotion !== null && (
             <Vimeo
               video={1065153174}
