@@ -31,6 +31,8 @@ function withoutTypescriptEslintPlugin(config) {
 }
 
 const config = [
+  // Playwright's output. A failing test copies the trace viewer's bundled JS into the report.
+  { ignores: ["playwright-report/**", "test-results/**", "blob-report/**"] },
   { plugins: { "@typescript-eslint": tseslint.plugin } },
   ...nextConfig.map(withoutTypescriptEslintPlugin),
   ...tseslint.configs.recommended.map(withoutTypescriptEslintPlugin),
