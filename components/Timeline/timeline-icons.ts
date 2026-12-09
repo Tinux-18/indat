@@ -7,6 +7,7 @@ import { HiOutlineLightBulb } from "react-icons/hi"
 import { IoLogoJavascript } from "react-icons/io"
 import { IoLanguage } from "react-icons/io5"
 import { IconType } from "react-icons/lib"
+import { MdAccountTree } from "react-icons/md"
 import { MdModelTraining } from "react-icons/md"
 import { MdOutlineSecurity } from "react-icons/md"
 
@@ -21,4 +22,5 @@ export const iconMap: Record<string, IconType> = {
   map: FaMapMarkedAlt,
   security: MdOutlineSecurity,
   production: BiSolidFactory,
+  process: MdAccountTree,
 }

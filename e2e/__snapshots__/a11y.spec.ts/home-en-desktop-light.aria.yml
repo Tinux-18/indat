@@ -45,8 +45,14 @@
         - heading "Work Experience" [level=2]
         - list:
             - listitem:
-                - heading "Full-Stack Software Developer" [level=3]
+                - heading "Senior Software Engineer" [level=3]
                 - paragraph: /\d+ - present/
+                - link "GEMA (opens in a new tab)":
+                    - /url: https://www.gema.de/
+                - paragraph: /• Solution engineer in the Central Process Control team • Automating \d+\+ cross-system processes that handle millions of music usage records/
+            - listitem:
+                - heading "Full-Stack Software Developer" [level=3]
+                - paragraph: /\d+ - \d+/
                 - link "GOING PUBLIC! Akademie für Finanzberatung AG & Co. KG (opens in a new tab)":
                     - /url: https://akademie-fuer-finanzberatung.de/
                 - paragraph: • Designed and implemented full-stack solutions for internal users • Increased developer happiness through process improvements
