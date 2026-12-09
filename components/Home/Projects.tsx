@@ -18,8 +18,8 @@ export function Projects() {
   const events = translate.raw("items") as TimelineItem[]
 
   return (
-    <section aria-labelledby="projects-heading" className="my-8 flex w-full flex-col items-center">
-      <h2 id="projects-heading" className="pink-fade mb-5 text-3xl">
+    <section aria-labelledby="projects-heading" className="page-section">
+      <h2 id="projects-heading" className="section-heading">
         {translate("header")}
       </h2>
       <Timeline events={events}></Timeline>

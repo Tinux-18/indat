@@ -11,8 +11,8 @@ export function Background() {
   const translate = useTranslations("Background")
   const events = translate.raw("items") as TimelineItem[]
   return (
-    <section aria-labelledby="work-experience-heading" className="my-8 flex w-full flex-col items-center">
-      <h2 id="work-experience-heading" className="pink-fade mb-5 text-3xl">
+    <section aria-labelledby="work-experience-heading" className="page-section">
+      <h2 id="work-experience-heading" className="section-heading">
         {translate("header")}
       </h2>
       <Timeline events={events}></Timeline>
