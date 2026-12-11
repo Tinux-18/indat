@@ -109,4 +109,12 @@
     - link "Juliette Patissier (opens in a new tab)":
       - /url: https://juliettepatissier.com/
     - text: .
+  - navigation "Legal":
+    - list:
+      - listitem:
+        - link "Legal notice":
+          - /url: /en/impressum
+      - listitem:
+        - link "Privacy policy":
+          - /url: /en/privacy
 - alert

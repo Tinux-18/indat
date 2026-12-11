@@ -1,5 +1,5 @@
 import { type APIRequestContext, expect, type Page, test } from "@playwright/test"
-import { LOCALES, openHome } from "./helpers"
+import { LOCALES, openPage, PAGES } from "./helpers"
 
 // Links are the same at every viewport and theme: check them once.
 test.beforeEach(({}, testInfo) => {
@@ -11,19 +11,23 @@ const hrefs = (page: Page, selector: string) =>
 
 test("in-page links point at an element that exists", async ({ page }) => {
   for (const locale of LOCALES) {
-    await openHome(page, locale)
-    const targets = await hrefs(page, 'a[href^="#"]')
-    expect(targets.length, `in-page links on /${locale}`).toBeGreaterThan(0)
-    for (const target of targets) {
-      await expect(page.locator(`[id="${target.slice(1)}"]`), `${target} on /${locale}`).toHaveCount(1)
+    for (const path of PAGES) {
+      await openPage(page, locale, path)
+      const targets = await hrefs(page, 'a[href^="#"]')
+      expect(targets.length, `in-page links on /${locale}${path}`).toBeGreaterThan(0)
+      for (const target of targets) {
+        await expect(page.locator(`[id="${target.slice(1)}"]`), `${target} on /${locale}${path}`).toHaveCount(1)
+      }
     }
   }
 })
 
 test("email links are well formed", async ({ page }) => {
-  await openHome(page)
-  for (const href of await hrefs(page, 'a[href^="mailto:"]')) {
-    expect(href).toMatch(/^mailto:[^@\s]+@[^@\s]+\.[a-z]{2,}$/)
+  for (const path of PAGES) {
+    await openPage(page, "en", path)
+    for (const href of await hrefs(page, 'a[href^="mailto:"]')) {
+      expect(href).toMatch(/^mailto:[^@\s]+@[^@\s]+\.[a-z]{2,}$/)
+    }
   }
 })
 
@@ -59,8 +63,10 @@ test("external links are alive", async ({ page, request }, testInfo) => {
 
   const urls = new Set<string>()
   for (const locale of LOCALES) {
-    await openHome(page, locale)
-    for (const href of await hrefs(page, 'a[href^="http"]')) urls.add(href)
+    for (const path of PAGES) {
+      await openPage(page, locale, path)
+      for (const href of await hrefs(page, 'a[href^="http"]')) urls.add(href)
+    }
   }
   expect(urls.size, "external links found").toBeGreaterThan(0)
 

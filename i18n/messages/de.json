@@ -126,11 +126,19 @@
     "linkedin": "LinkedIn",
     "xing": "XING",
     "email": "E-Mail",
-    "instagram": "Instagram"
+    "instagram": "Instagram",
+    "legal": "Rechtliches",
+    "impressum": "Impressum",
+    "privacy": "Datenschutz"
   },
   "Intro": {
     "video": "Video: Willkommen bei InDat",
     "play": "Video abspielen: Willkommen bei InDat.",
     "vimeoNotice": "Beim Abspielen wird das Video von Vimeo geladen."
+  },
+  "Legal": {
+    "impressumTitle": "Impressum",
+    "privacyTitle": "Datenschutzerklärung",
+    "backHome": "← Zurück zur Startseite"
   }
 }
