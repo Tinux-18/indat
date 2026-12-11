@@ -11,8 +11,7 @@ export const COMPANY = {
   tradeRegisterNumber: "J29/2037/2022",
   // CUI with the RO prefix: the company is registered for VAT, so this is also its VAT ID.
   vatId: "RO46490482",
-  // TODO: confirm the share capital against the articles of association.
-  shareCapital: "200 lei",
+  shareCapital: "1100 lei",
   administrator: "Viorel Rigu",
   email: "constantin@indat.tech",
 } as const
