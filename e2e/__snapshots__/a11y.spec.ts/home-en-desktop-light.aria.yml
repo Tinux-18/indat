@@ -1,7 +1,7 @@
 - link "Skip to content":
     - /url: "#main"
 - banner:
-    - img "InDat"
+    - img "InDat logo"
     - text: Change language
     - combobox "Change language":
         - option "🇺🇸 English" [selected]
