@@ -65,11 +65,18 @@ app/[locale]/         Routes (App Router; next-intl locale segment: en/de/ro)
 app/api/              API routes, including app/api/tonight/*
 components/           One folder per area (Home/, Timeline/, Tonight/, Locale/, ThemeToggle/)
 lib/tonight/          Tonight's server-side logic: db.ts, auth.ts, pexels.ts, suggest.ts
+lib/company.ts        Company details shown in the legal notice and privacy policy
 models/               Shared TypeScript types
 i18n/messages/        en.json / de.json / ro.json
 db/tonight/           Schema and migration/backfill scripts
 proxy.tsx             Next.js middleware: locale routing and Tonight's passcode gate
 ```
+
+## Legal pages
+
+`/[locale]/impressum` (legal notice) and `/[locale]/privacy` (privacy policy) are linked from the footer on every page. Romanian law requires the first (Law 31/1990 art. 74, Law 365/2002 art. 5); the GDPR requires the second. Both read the company's details from `lib/company.ts`.
+
+The privacy policy (`components/Legal/Privacy.tsx`) describes what the site actually does, in three languages. **When you add a third-party script, embed, font, form or cookie, add it there too**, and update the date at the top. The intro video stays click to load for the same reason: `e2e/video.spec.ts` fails if anything reaches Vimeo before the visitor presses play.
 
 ## Tonight architecture
 

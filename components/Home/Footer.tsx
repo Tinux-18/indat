@@ -7,8 +7,8 @@ import { FaInstagram } from "react-icons/fa6"
 import { LuCalendarPlus2 } from "react-icons/lu"
 import { MdMailOutline } from "react-icons/md"
 import { ExternalLink } from "components/ExternalLink/ExternalLink"
-
-const CALENDAR_URL = "https://calendar.app.google/ousBZpi9mFogSm5b7"
+import { Link } from "i18n/routing"
+import { CALENDAR_URL, COMPANY } from "lib/company"
 
 /**
  * Display contact information and website footer.
@@ -54,7 +54,7 @@ export function Footer() {
               <FaXing aria-hidden />
               <span className="sr-only">{linkName("xing")}</span>
             </ExternalLink>
-            <a href="mailto:constantin@indat.tech" className={focusRing}>
+            <a href={`mailto:${COMPANY.email}`} className={focusRing}>
               <MdMailOutline aria-hidden />
               <span className="sr-only">{linkName("email")}</span>
             </a>
@@ -82,6 +82,21 @@ export function Footer() {
           </p>
         </div>
       </div>
+      {/* Legal notice and privacy policy: on every page, one click away (Law 365/2002, GDPR). */}
+      <nav aria-label={linkName("legal")} className="mt-2 text-center text-sm">
+        <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <li>
+            <Link href="/impressum" className={textLink}>
+              {linkName("impressum")}
+            </Link>
+          </li>
+          <li>
+            <Link href="/privacy" className={textLink}>
+              {linkName("privacy")}
+            </Link>
+          </li>
+        </ul>
+      </nav>
     </footer>
   )
 }

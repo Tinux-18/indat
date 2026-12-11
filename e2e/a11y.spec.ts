@@ -1,11 +1,18 @@
 import { expect, test } from "@playwright/test"
-import { expectNoAxeViolations, LOCALES, openHome } from "./helpers"
+import { expectNoAxeViolations, LOCALES, openHome, openPage } from "./helpers"
 
 for (const locale of LOCALES) {
   test(`home (${locale}) has no axe violations`, async ({ page }, testInfo) => {
     await openHome(page, locale)
     await expectNoAxeViolations(page, testInfo)
   })
+
+  for (const path of ["/impressum", "/privacy"]) {
+    test(`${path} (${locale}) has no axe violations`, async ({ page }, testInfo) => {
+      await openPage(page, locale, path)
+      await expectNoAxeViolations(page, testInfo)
+    })
+  }
 }
 
 /**

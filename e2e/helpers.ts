@@ -6,9 +6,17 @@ export const LOCALES = ["en", "de", "ro"] as const
 /** WCAG 2.2 A and AA, plus axe's best-practice rules (landmarks, heading order, ...). */
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa", "best-practice"]
 
+/** Every page of the site, as paths after the locale. */
+export const PAGES = ["", "/impressum", "/privacy"] as const
+
 /** Open the home page and wait until it looks the way a visitor would see it. */
 export async function openHome(page: Page, locale: string = "en") {
-  await page.goto(`/${locale}`)
+  await openPage(page, locale, "")
+}
+
+/** Open a page (a path from PAGES) and wait until it looks the way a visitor would see it. */
+export async function openPage(page: Page, locale: string, path: string) {
+  await page.goto(`/${locale}${path}`)
   // The theme class is set on <html> during hydration; wait for the one this project emulates.
   const scheme = await page.evaluate(() => (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"))
   await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${scheme}\\b`))
