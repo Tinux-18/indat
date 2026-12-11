@@ -115,7 +115,7 @@
     "opensInNewTab": "(se deschide într-o filă nouă)"
   },
   "Header": {
-    "logo": "InDat",
+    "logo": "Logo InDat",
     "contact": "Contact",
     "themeToDark": "Comută la tema întunecată",
     "themeToLight": "Comută la tema luminoasă",
@@ -127,5 +127,8 @@
     "xing": "XING",
     "email": "E-mail",
     "instagram": "Instagram"
+  },
+  "Intro": {
+    "video": "Video: Bun venit la InDat"
   }
 }

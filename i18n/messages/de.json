@@ -115,7 +115,7 @@
     "opensInNewTab": "(öffnet in neuem Tab)"
   },
   "Header": {
-    "logo": "InDat",
+    "logo": "InDat-Logo",
     "contact": "Kontakt",
     "themeToDark": "Zum dunklen Design wechseln",
     "themeToLight": "Zum hellen Design wechseln",
@@ -127,5 +127,8 @@
     "xing": "XING",
     "email": "E-Mail",
     "instagram": "Instagram"
+  },
+  "Intro": {
+    "video": "Video: Willkommen bei InDat"
   }
 }

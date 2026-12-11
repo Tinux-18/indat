@@ -3335,15 +3335,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:^17.0.0 || ^18.0.0 || ^19.0.0":
-  version: 19.2.7
-  resolution: "@types/react@npm:19.2.7"
-  dependencies:
-    csstype: "npm:^3.2.2"
-  checksum: 10c0/a7b75f1f9fcb34badd6f84098be5e35a0aeca614bc91f93d2698664c0b2ba5ad128422bd470ada598238cebe4f9e604a752aead7dc6f5a92261d0c7f9b27cfd1
-  languageName: node
-  linkType: hard
-
 "@types/react@npm:^19.3.3":
   version: 19.3.3
   resolution: "@types/react@npm:19.3.3"
@@ -3371,13 +3362,6 @@ __metadata:
   version: 4.0.5
   resolution: "@types/tough-cookie@npm:4.0.5"
   checksum: 10c0/68c6921721a3dcb40451543db2174a145ef915bc8bcbe7ad4e59194a0238e776e782b896c7a59f4b93ac6acefca9161fccb31d1ce3b3445cb6faa467297fb473
-  languageName: node
-  linkType: hard
-
-"@types/vimeo__player@npm:^2.10.0":
-  version: 2.18.3
-  resolution: "@types/vimeo__player@npm:2.18.3"
-  checksum: 10c0/f5a4c5ff2696421b9e1eb101927557c86d1f230758846430de79d98b2153a9040ea089b7b9c88946e43c7ca9a0338793f470982fbcbb8e5718d0cdb89955a716
   languageName: node
   linkType: hard
 
@@ -3533,20 +3517,6 @@ __metadata:
     "@typescript-eslint/types": "npm:8.74.0"
     eslint-visitor-keys: "npm:^5.0.0"
   checksum: 10c0/8003ed9ff1e00d5a6e44f9c2112b5b210e85e6580f611e8427124587ee85b7c71d66eebc8c52b8b5ad29d02be4e7db9ea5b47fc1f858d463cea1afb369f38999
-  languageName: node
-  linkType: hard
-
-"@u-wave/react-vimeo@npm:^0.9.12":
-  version: 0.9.12
-  resolution: "@u-wave/react-vimeo@npm:0.9.12"
-  dependencies:
-    "@types/react": "npm:^17.0.0 || ^18.0.0 || ^19.0.0"
-    "@types/vimeo__player": "npm:^2.10.0"
-    "@vimeo/player": "npm:^2.16.4"
-    prop-types: "npm:^15.7.2"
-  peerDependencies:
-    react: ^0.14.0 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-  checksum: 10c0/5d37b27d0d56f41143c7d684e65a6a8fc584d27ddbdd5dc5e760ac3dcf0a7474e5cc637ec81263c85fc79aeea849c05698d5163a6d02fa8114bc49d0e0fbb8c4
   languageName: node
   linkType: hard
 
@@ -3914,16 +3884,6 @@ __metadata:
     vue-router:
       optional: true
   checksum: 10c0/32604eeae6760ec29e08c1a809f301532df4a07e093d939cf2f27c3455590a0b1ca74b9d44623f290986a6e0a034a5e9d568f8449ad782057e775620ff564c59
-  languageName: node
-  linkType: hard
-
-"@vimeo/player@npm:^2.16.4":
-  version: 2.30.1
-  resolution: "@vimeo/player@npm:2.30.1"
-  dependencies:
-    native-promise-only: "npm:0.8.1"
-    weakmap-polyfill: "npm:2.0.4"
-  checksum: 10c0/7adb5a6942f758895ae1e51cf7a8305296761d1c041b8b8f69540a1cd0932bed6c351c68cfde0eff9fa871893f934f34f728c4082d326d8c1bdbac78e4c9c9a0
   languageName: node
   linkType: hard
 
@@ -6301,7 +6261,6 @@ __metadata:
     "@types/node": "npm:26.6.11"
     "@types/react": "npm:^19.3.3"
     "@types/react-dom": "npm:^19.3.0"
-    "@u-wave/react-vimeo": "npm:^0.9.12"
     "@vercel/analytics": "npm:^2.0.1"
     "@vercel/otel": "npm:^2.3.0"
     "@vercel/speed-insights": "npm:^2.1.1"
@@ -8091,13 +8050,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"native-promise-only@npm:0.8.1":
-  version: 0.8.1
-  resolution: "native-promise-only@npm:0.8.1"
-  checksum: 10c0/c1b41128ca9806818e12d0b84f7c71e88b1fa00f0f4857767d96206dbdd0af6755305103f55c583b045533185ffca863b0c34116ade507ff7ba2e417e076a5ac
-  languageName: node
-  linkType: hard
-
 "natural-compare@npm:^1.4.0":
   version: 1.4.0
   resolution: "natural-compare@npm:1.4.0"
@@ -9050,7 +9002,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prop-types@npm:^15.7.2, prop-types@npm:^15.8.1":
+"prop-types@npm:^15.8.1":
   version: 15.8.1
   resolution: "prop-types@npm:15.8.1"
   dependencies:
@@ -10508,13 +10460,6 @@ __metadata:
   version: 4.0.0
   resolution: "walk-up-path@npm:4.0.0"
   checksum: 10c0/fabe344f91387d1d41df230af962ef18bf703dd4178006d55cd6412caacd187b54440002d4d53a982d4f7f0455567dcffb6d3884533c8b2268928eca3ebd8a19
-  languageName: node
-  linkType: hard
-
-"weakmap-polyfill@npm:2.0.4":
-  version: 2.0.4
-  resolution: "weakmap-polyfill@npm:2.0.4"
-  checksum: 10c0/c1d46244ad456b05cfba7a0eb2f0236d7c85c8fa2500575aaa2fb0e77d85cccb72136f51a021de07e1d85a70d99aa272a149ac707093f485d924b7ebd5742eed
   languageName: node
   linkType: hard
 
