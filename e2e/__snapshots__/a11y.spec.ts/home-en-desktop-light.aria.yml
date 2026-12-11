@@ -1,112 +1,112 @@
 - link "Skip to content":
-    - /url: "#main"
+  - /url: "#main"
 - banner:
-    - img "InDat logo"
-    - text: Change language
-    - combobox "Change language":
-        - option "🇺🇸 English" [selected]
-        - option "🇩🇪 Deutsch"
-        - option "🇷🇴 Română"
-    - button "Switch to dark theme"
-    - link "Contact":
-        - /url: "#contact"
+  - img "InDat logo"
+  - text: Change language
+  - combobox "Change language":
+    - option "🇺🇸 English" [selected]
+    - option "🇩🇪 Deutsch"
+    - option "🇷🇴 Română"
+  - button "Switch to dark theme"
+  - link "Contact":
+    - /url: "#contact"
 - main:
-    - heading "InDat" [level=1]
-    - paragraph: Innovation through Data
-    - iframe
-    - region "Projects":
-        - heading "Projects" [level=2]
-        - list:
-            - listitem:
-                - heading "StarIn" [level=3]
-                - paragraph: /\d+/
-                - link "Bringing a mentorship platform into production (opens in a new tab)":
-                    - /url: https://www.starin.pro/
-                - paragraph: When I took over the project, the app was just a Vercel template. I turned it into a robust production application. Together with the CEO, we identified the core functionality and I delivered it to the customers.
-            - listitem:
-                - heading "Single Sign-On Service" [level=3]
-                - paragraph: /\d+/
-                - link "Endpoint (opens in a new tab)":
-                    - /url: https://aloha.a24g.de/docs#/User%20Service/get_ilias_sso_service_users_ilias_sso_get
-                - paragraph: "I wrote a service that generates an SSO URL for the Going Public e-learning platform. There were two main challenges: • complex business logic that defines which users are allowed to get a URL • working with 3 different systems"
-            - listitem:
-                - heading "Harta Diasporei" [level=3]
-                - paragraph: /\d+/
-                - link "A community-driven platform for Romanians (opens in a new tab)":
-                    - /url: https://hartadiasporei.org/
-                - paragraph: "Harta diasporei is my NGO's first digital product, and I'm very proud of it. Together with Theo Costea and the whole DCB team, we have created an open-source, free-to-use map that allows Romanian communities to create a visual representation of all the places where Romanian can be spoken in their city. The challenge of the project is to meet the needs of the many users we serve: community members organisers, and DCB admins."
-            - listitem:
-                - heading "Colgate-Palmolive" [level=3]
-                - paragraph: /\d+/
-                - link "Case Study (opens in a new tab)":
-                    - /url: https://marketlogicsoftware.com/case-studies/how-colgate-transforms-trends-knowledge-into-actionable-insights-at-scale/
-                - paragraph: During my time at Market Logic Software, I trained natural language processing (NLP) models to extract information from market research to enhance the insight platforms of industry leaders such as Coca-Cola, Procter & Gamble, Unilever and Colgate-Palmolive. What my team and I actually did was first prepare market research reports and data from syndicated sources and social media for human annotation. We then tagged entities relevant to the client, such as their products, and customer sentiment. Finally, we trained and evaluated the models, which were then sent to production.
-    - region "Work Experience":
-        - heading "Work Experience" [level=2]
-        - list:
-            - listitem:
-                - heading "Senior Software Engineer" [level=3]
-                - paragraph: /\d+ - present/
-                - link "GEMA (opens in a new tab)":
-                    - /url: https://www.gema.de/
-                - paragraph: /• Solution engineer in the Central Process Control team • Automating \d+\+ cross-system processes that handle millions of music usage records/
-            - listitem:
-                - heading "Full-Stack Software Developer" [level=3]
-                - paragraph: /\d+ - \d+/
-                - link "GOING PUBLIC! Akademie für Finanzberatung AG & Co. KG (opens in a new tab)":
-                    - /url: https://akademie-fuer-finanzberatung.de/
-                - paragraph: • Designed and implemented full-stack solutions for internal users • Increased developer happiness through process improvements
-            - listitem:
-                - heading "Junior Software Engineer - NLP" [level=3]
-                - paragraph: /\d+ - \d+/
-                - link "Market Logic Software (opens in a new tab)":
-                    - /url: https://marketlogicsoftware.com/
-                - paragraph: Implemented NLP solutions for language detection, annotation and translation
-            - listitem:
-                - heading "Consultant Cognitive Computing" [level=3]
-                - paragraph: /\d+ - \d+/
-                - link "Market Logic Software (opens in a new tab)":
-                    - /url: https://marketlogicsoftware.com/
-                - paragraph: /• Managed a team of \d+ research analysts • Modelled training data for machine learning algorithms/
-    - region "Studies":
-        - heading "Studies" [level=2]
-        - list:
-            - listitem:
-                - heading "Full-Stack Web Development Bootcamp" [level=3]
-                - paragraph: /\d+/
-                - link "Spiced Academy (opens in a new tab)":
-                    - /url: https://www.spiced-academy.com/
-                - paragraph: Built 5 full-stack applications covering all the major web development frameworks
-            - listitem:
-                - heading "MA Political Economy" [level=3]
-                - paragraph: /\d+/
-                - paragraph: Berlin School of Economics and Law
-                - paragraph: Deepened my understanding of European and German societies
-            - listitem:
-                - heading "BA European Studies" [level=3]
-                - paragraph: /\d+/
-                - paragraph: University of Kent, UK
-                - paragraph: Developed thorough critical and analytical thinking
+  - heading "InDat" [level=1]
+  - paragraph: Innovation through Data
+  - 'button "Play video: Welcome to InDat. Pressing play loads the video from Vimeo."'
+  - region "Projects":
+    - heading "Projects" [level=2]
+    - list:
+      - listitem:
+        - heading "StarIn" [level=3]
+        - paragraph: /\d+/
+        - link "Bringing a mentorship platform into production (opens in a new tab)":
+          - /url: https://www.starin.pro/
+        - paragraph: When I took over the project, the app was just a Vercel template. I turned it into a robust production application. Together with the CEO, we identified the core functionality and I delivered it to the customers.
+      - listitem:
+        - heading "Single Sign-On Service" [level=3]
+        - paragraph: /\d+/
+        - link "Endpoint (opens in a new tab)":
+          - /url: https://aloha.a24g.de/docs#/User%20Service/get_ilias_sso_service_users_ilias_sso_get
+        - paragraph: "I wrote a service that generates an SSO URL for the Going Public e-learning platform. There were two main challenges: • complex business logic that defines which users are allowed to get a URL • working with 3 different systems"
+      - listitem:
+        - heading "Harta Diasporei" [level=3]
+        - paragraph: /\d+/
+        - link "A community-driven platform for Romanians (opens in a new tab)":
+          - /url: https://hartadiasporei.org/
+        - paragraph: "Harta diasporei is my NGO's first digital product, and I'm very proud of it. Together with Theo Costea and the whole DCB team, we have created an open-source, free-to-use map that allows Romanian communities to create a visual representation of all the places where Romanian can be spoken in their city. The challenge of the project is to meet the needs of the many users we serve: community members organisers, and DCB admins."
+      - listitem:
+        - heading "Colgate-Palmolive" [level=3]
+        - paragraph: /\d+/
+        - link "Case Study (opens in a new tab)":
+          - /url: https://marketlogicsoftware.com/case-studies/how-colgate-transforms-trends-knowledge-into-actionable-insights-at-scale/
+        - paragraph: During my time at Market Logic Software, I trained natural language processing (NLP) models to extract information from market research to enhance the insight platforms of industry leaders such as Coca-Cola, Procter & Gamble, Unilever and Colgate-Palmolive. What my team and I actually did was first prepare market research reports and data from syndicated sources and social media for human annotation. We then tagged entities relevant to the client, such as their products, and customer sentiment. Finally, we trained and evaluated the models, which were then sent to production.
+  - region "Work Experience":
+    - heading "Work Experience" [level=2]
+    - list:
+      - listitem:
+        - heading "Senior Software Engineer" [level=3]
+        - paragraph: /\d+ - present/
+        - link "GEMA (opens in a new tab)":
+          - /url: https://www.gema.de/
+        - paragraph: /• Solution engineer in the Central Process Control team • Automating \d+\+ cross-system processes that handle millions of music usage records/
+      - listitem:
+        - heading "Full-Stack Software Developer" [level=3]
+        - paragraph: /\d+ - \d+/
+        - link "GOING PUBLIC! Akademie für Finanzberatung AG & Co. KG (opens in a new tab)":
+          - /url: https://akademie-fuer-finanzberatung.de/
+        - paragraph: • Designed and implemented full-stack solutions for internal users • Increased developer happiness through process improvements
+      - listitem:
+        - heading "Junior Software Engineer - NLP" [level=3]
+        - paragraph: /\d+ - \d+/
+        - link "Market Logic Software (opens in a new tab)":
+          - /url: https://marketlogicsoftware.com/
+        - paragraph: Implemented NLP solutions for language detection, annotation and translation
+      - listitem:
+        - heading "Consultant Cognitive Computing" [level=3]
+        - paragraph: /\d+ - \d+/
+        - link "Market Logic Software (opens in a new tab)":
+          - /url: https://marketlogicsoftware.com/
+        - paragraph: /• Managed a team of \d+ research analysts • Modelled training data for machine learning algorithms/
+  - region "Studies":
+    - heading "Studies" [level=2]
+    - list:
+      - listitem:
+        - heading "Full-Stack Web Development Bootcamp" [level=3]
+        - paragraph: /\d+/
+        - link "Spiced Academy (opens in a new tab)":
+          - /url: https://www.spiced-academy.com/
+        - paragraph: Built 5 full-stack applications covering all the major web development frameworks
+      - listitem:
+        - heading "MA Political Economy" [level=3]
+        - paragraph: /\d+/
+        - paragraph: Berlin School of Economics and Law
+        - paragraph: Deepened my understanding of European and German societies
+      - listitem:
+        - heading "BA European Studies" [level=3]
+        - paragraph: /\d+/
+        - paragraph: University of Kent, UK
+        - paragraph: Developed thorough critical and analytical thinking
 - contentinfo:
-    - heading "Let's talk! (opens in a new tab)" [level=2]:
-        - link "Let's talk! (opens in a new tab)":
-            - /url: https://calendar.app.google/ousBZpi9mFogSm5b7
-    - link "Book a call (opens in a new tab)":
-        - /url: https://calendar.app.google/ousBZpi9mFogSm5b7
-    - link "LinkedIn (opens in a new tab)":
-        - /url: https://www.linkedin.com/company/indat-mcv
-    - link "XING (opens in a new tab)":
-        - /url: https://www.xing.com/profile/Constantin_Rigu
-    - link "Email":
-        - /url: mailto:constantin@indat.tech
-    - link "Instagram (opens in a new tab)":
-        - /url: https://www.instagram.com/indat.tech/
-    - paragraph:
-        - text: Acknowledgements Photography by
-        - link "Oana Popa-Costea (opens in a new tab)":
-            - /url: https://oanacostea.de/
-        - text: ", Logo Design by"
-        - link "Juliette Patissier (opens in a new tab)":
-            - /url: https://juliettepatissier.com/
-        - text: .
+  - heading "Let's talk! (opens in a new tab)" [level=2]:
+    - link "Let's talk! (opens in a new tab)":
+      - /url: https://calendar.app.google/ousBZpi9mFogSm5b7
+  - link "Book a call (opens in a new tab)":
+    - /url: https://calendar.app.google/ousBZpi9mFogSm5b7
+  - link "LinkedIn (opens in a new tab)":
+    - /url: https://www.linkedin.com/company/indat-mcv
+  - link "XING (opens in a new tab)":
+    - /url: https://www.xing.com/profile/Constantin_Rigu
+  - link "Email":
+    - /url: mailto:constantin@indat.tech
+  - link "Instagram (opens in a new tab)":
+    - /url: https://www.instagram.com/indat.tech/
+  - paragraph:
+    - text: Acknowledgements Photography by
+    - link "Oana Popa-Costea (opens in a new tab)":
+      - /url: https://oanacostea.de/
+    - text: ", Logo Design by"
+    - link "Juliette Patissier (opens in a new tab)":
+      - /url: https://juliettepatissier.com/
+    - text: .
 - alert

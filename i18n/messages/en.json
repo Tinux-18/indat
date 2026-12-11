@@ -129,6 +129,8 @@
     "instagram": "Instagram"
   },
   "Intro": {
-    "video": "Video: Welcome to InDat"
+    "video": "Video: Welcome to InDat",
+    "play": "Play video: Welcome to InDat.",
+    "vimeoNotice": "Pressing play loads the video from Vimeo."
   }
 }
