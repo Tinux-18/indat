@@ -8,7 +8,7 @@ export const COMPANY = {
   houseNumber: "2",
   postcode: "107046",
   locality: "Izești",
-  tradeRegisterNumber: "J29/2037/2022",
+  tradeRegisterNumber: "J2022002037293",
   // CUI with the RO prefix: the company is registered for VAT, so this is also its VAT ID.
   vatId: "RO46490482",
   shareCapital: "1100 lei",
