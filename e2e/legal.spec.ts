@@ -30,7 +30,7 @@ test("the legal notice names the company and its registration", async ({ page },
   test.skip(testInfo.project.name !== "desktop-light", "Content doesn't depend on viewport or theme")
   await page.goto("/en/impressum")
   const main = page.getByRole("main")
-  for (const detail of ["INDAT MCV INVEST SRL", "J29/2037/2022", "RO46490482", "Strada Câmpului 2"]) {
+  for (const detail of ["INDAT MCV INVEST SRL", "J2022002037293", "RO46490482", "Strada Câmpului 2"]) {
     await expect(main).toContainText(detail)
   }
 })
